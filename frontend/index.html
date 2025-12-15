@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UML Process Extractor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UML Process Extractor</h1>
+            <p class="subtitle">Extract BPMN diagrams from natural language</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <label for="text-input">Process Description:</label>
+                <textarea id="text-input" placeholder="Example: The customer submits a refund request..."></textarea>
+                
+                <div class="buttons">
+                    <button id="process-btn" class="btn-primary">Extract UML</button>
+                    
+                    <div class="samples">
+                        <span>Try:</span>
+                        <button class="btn-secondary" data-text="test1">Sample 1</button>
+                        <button class="btn-secondary" data-text="test2">Sample 2</button>
+                        <button class="btn-secondary" data-text="test3">Sample 3</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <div class="result-section">
+                    <h2>Entity Highlighting</h2>
+                    <div id="entities"></div>
+                </div>
+
+                <div class="result-section">
+                    <h2>BPMN Diagram</h2>
+                    <div id="plantuml"></div>
+                </div>
+
+                <div class="result-section">
+                    <h2>Interaction Matrix</h2>
+                    <div id="heatmap"></div>
+                </div>
+
+                <div class="result-section">
+                    <h2>Resource Flow</h2>
+                    <div id="sankey"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
